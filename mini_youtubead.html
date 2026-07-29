@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Ad Demo</title>
+    <style>
+    body{
+        margin:0;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        background:#111;
+    }
+
+    #player{
+        position:relative;
+        width:800px;
+    }
+
+    video{
+        width:100%;
+        display:block;
+    }
+
+    button{
+        position:absolute;
+        bottom:20px;
+        right:20px;
+        padding:10px 18px;
+        border:none;
+        border-radius:5px;
+        background:rgba(0,0,0,0.8);
+        color:white;
+        cursor:pointer;
+        z-index:100;
+    }
+
+    button:disabled{
+        opacity:0.6;
+        cursor:not-allowed;
+    }
+
+    </style>
+</head>
+
+<body>
+
+    <div id="player"></div>
+
+    <script>
+        // Get the container
+        const player = document.getElementById("player");
+
+        // Create Ad Video
+        const adVideo = document.createElement("video");
+        adVideo.src = "14817623_1920_1080_30fps.mp4";
+        adVideo.controls = true;
+        adVideo.autoplay = true;
+        adVideo.width = 800;
+
+        // Create Main Video
+        const mainVideo = document.createElement("video");
+        mainVideo.src = "https://www.pexels.com/download/video/31559773/";
+        mainVideo.controls = true;
+        mainVideo.width = 800;
+        mainVideo.style.display = "none";
+
+        // Create Skip Button
+        const skipBtn = document.createElement("button");
+        skipBtn.textContent = "Skip Ad";
+        skipBtn.disabled = true;
+
+        // Add everything to the page
+        player.appendChild(adVideo);
+        player.appendChild(mainVideo);
+        player.appendChild(skipBtn);
+
+        // Enable Skip after 5 seconds
+        setTimeout(() => {
+            skipBtn.disabled = false;
+        }, 5000);
+
+        // Function to switch videos
+        function playMainVideo() {
+            adVideo.pause();
+            adVideo.style.display = "none";
+
+            mainVideo.style.display = "block";
+            mainVideo.play();
+
+            skipBtn.style.display = "none";
+        }
+
+        // Events
+        adVideo.addEventListener("ended", playMainVideo);
+        skipBtn.addEventListener("click", playMainVideo);
+    </script>
+
+</body>
+
+</html>
